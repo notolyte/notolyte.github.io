@@ -1,5 +1,51 @@
----
-layout: redirected
-sitemap: false
-redirect_to: "https://notolite.github.io/"
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting to notolite.net</title>
+  <link id="canonical-link" rel="canonical" href="https://notolite.net/">
+  <script>
+    (function () {
+      var targetOrigin = "https://notolite.net";
+      var loc = window.location;
+
+      if (loc.origin === targetOrigin) {
+        return;
+      }
+
+      var path = loc.pathname || "/";
+
+
+      var destPath = path;
+
+      if (destPath.charAt(0) !== "/") {
+        destPath = "/" + destPath;
+      }
+
+      var dest = targetOrigin + destPath + loc.search + loc.hash;
+
+      var canonical = document.getElementById("canonical-link");
+      if (canonical) {
+        canonical.setAttribute("href", targetOrigin + destPath + loc.search);
+      }
+
+      var fallback = document.getElementById("fallback-link");
+      if (fallback) {
+        fallback.setAttribute("href", dest);
+      }
+
+      loc.replace(dest);
+    })();
+  </script>
+</head>
+<body>
+  <p>
+    This page has moved to
+    <a id="fallback-link" href="https://notolite.net/">notolite.net</a>.
+  </p>
+  <noscript>
+    <p>Continue at <a href="https://notolite.net/">https://notolite.net/</a>.</p>
+  </noscript>
+</body>
+</html>
